@@ -12,8 +12,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.8
-      - run: gradle build --no-daemon
+      - run: |
+          cd "$(dirname "$(find . -name settings.gradle | head -1)")"
+          gradle build --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp build/libs/vrbackpack-1.0.0.jar "$GITHUB_WORKSPACE/out/"
       - uses: actions/upload-artifact@v4
         with:
           name: vrbackpack
-          path: build/libs/vrbackpack-1.0.0.jar
+          path: out/vrbackpack-1.0.0.jar
