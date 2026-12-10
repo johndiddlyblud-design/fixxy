@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="vrbackpack"
+version="1.0.0"
+displayName="VR Backpack"
+description='''Grab, throw and backpack items in Vivecraft.'''
+
+[[dependencies.vrbackpack]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.vrbackpack]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.vrbackpack]]
+modId="vivecraft"
+mandatory=true
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
